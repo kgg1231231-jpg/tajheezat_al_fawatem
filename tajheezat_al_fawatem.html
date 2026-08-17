@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تجهيزات الفواطم</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,"Tahoma",sans-serif}
+body{margin:0;background:#fff8f2;color:#333}
+header{background:linear-gradient(135deg,#7b1e1e,#b33a3a);color:#fff;text-align:center;padding:30px 15px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:32px}
+header p{margin:10px 0 0;font-size:17px}
+.container{max-width:1000px;margin:auto;padding:20px}
+.section-title{text-align:center;color:#7b1e1e;margin:10px 0 25px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border-radius:20px;padding:20px;text-align:center;box-shadow:0 5px 18px rgba(0,0,0,.1);transition:.2s}
+.card:hover{transform:translateY(-3px)}
+.icon{font-size:55px}
+.card h2{color:#7b1e1e;font-size:21px;min-height:45px}
+.description{color:#777;min-height:25px;line-height:1.5}
+.price{font-size:21px;font-weight:bold;color:#222;margin:15px 0}
+button{border:0;border-radius:12px;padding:12px 20px;cursor:pointer;font-size:16px}
+.add{background:#7b1e1e;color:#fff;width:100%}
+.add:hover{background:#a52d2d}
+.cart{margin-top:30px;background:#fff;padding:22px;border-radius:20px;box-shadow:0 5px 18px rgba(0,0,0,.1)}
+.cart h2{color:#7b1e1e;margin-top:0}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid #eee}
+.item-info{flex:1}.item-name{font-weight:bold;font-size:17px}.item-price{color:#777;margin-top:5px}
+.quantity{display:flex;align-items:center;gap:8px}.quantity button{background:#eee;padding:6px 11px}
+.delete{background:#c62828;color:#fff;padding:7px 12px}
+.total{margin-top:20px;font-size:24px;font-weight:bold;color:#7b1e1e}
+.whatsapp{margin-top:18px;width:100%;background:#25D366;color:#fff;font-size:19px;padding:15px}
+.clear{margin-top:10px;width:100%;background:#eee;color:#333}
+.note{margin-top:25px;background:#fff0df;border-right:5px solid #7b1e1e;padding:18px;border-radius:12px;text-align:center;font-size:18px;line-height:1.8}
+.contact{margin-top:25px;text-align:center;background:#7b1e1e;color:#fff;padding:22px;border-radius:20px}
+.contact h2{margin-top:0}.phone{font-size:25px;font-weight:bold;direction:ltr}
+footer{margin-top:30px;background:#4e1111;color:#fff;text-align:center;padding:20px}
+@media(max-width:500px){.products{grid-template-columns:1fr}header h1{font-size:28px}.cart-item{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🍽️ تجهيزات الفواطم</h1>
+<p>أشهى المأكولات والتجهيزات بطعم البيت ❤️</p>
+</header>
+
+<div class="container">
+<h2 class="section-title">🍴 قائمة الطعام</h2>
+
+<div class="products">
+
+<div class="card"><div class="icon">🍲</div><h2>دولمة وسط</h2><div class="description">جدر دولمة وسط</div><div class="price">15,000 د.ع</div><button class="add" onclick="addToCart('دولمة وسط',15000)">إضافة للطلب 🛒</button></div>
+
+<div class="card"><div class="icon">🍲</div><h2>دولمة كبير</h2><div class="description">جدر دولمة كبير</div><div class="price">20,000 د.ع</div><button class="add" onclick="addToCart('دولمة كبير',20000)">إضافة للطلب 🛒</button></div>
+
+<div class="card"><div class="icon">🍪</div><h2>كليجة تمر</h2><div class="description">كيلو كليجة تمر</div><div class="price">8,000 د.ع</div><button class="add" onclick="addToCart('كليجة تمر - كيلو',8000)">إضافة للطلب 🛒</button></div>
+
+<div class="card"><div class="icon">🍪</div><h2>كليجة مشكل</h2><div class="description">كيلو كليجة مشكل</div><div class="price">10,000 د.ع</div><button class="add" onclick="addToCart('كليجة مشكل - كيلو',10000)">إضافة للطلب 🛒</button></div>
+
+<div class="card"><div class="icon">🧀</div><h2>فطائر جبن</h2><div class="description">500 د.ع للقطعة — أقل طلب 10 قطع</div><div class="price">500 د.ع</div><button class="add" onclick="addToCart('فطائر جبن',500)">إضافة للطلب 🛒</button></div>
+
+<div class="card"><div class="icon">🥩</div><h2>فطائر لحم</h2><div class="description">750 د.ع للقطعة — أقل طلب 10 قطع</div><div class="price">750 د.ع</div><button class="add" onclick="addToCart('فطائر لحم',750)">إضافة للطلب 🛒</button></div>
+
+<div class="card"><div class="icon">🥟</div><h2>لحم بعجين</h2><div class="description">500 د.ع للقطعة — أقل طلب 10 قطع</div><div class="price">500 د.ع</div><button class="add" onclick="addToCart('لحم بعجين',500)">إضافة للطلب 🛒</button></div>
+
+<div class="card"><div class="icon">🍯</div><h2>خلية نحل جبن</h2><div class="price">5,000 د.ع</div><button class="add" onclick="addToCart('خلية نحل جبن',5000)">إضافة للطلب 🛒</button></div>
+
+<div class="card"><div class="icon">🍫</div><h2>خلية نحل نوتيلا</h2><div class="price">6,000 د.ع</div><button class="add" onclick="addToCart('خلية نحل نوتيلا',6000)">إضافة للطلب 🛒</button></div>
+
+<div class="card"><div class="icon">🍰</div><h2>كيكة سادة</h2><div class="price">5,000 د.ع</div><button class="add" onclick="addToCart('كيكة سادة',5000)">إضافة للطلب 🛒</button></div>
+
+<div class="card"><div class="icon">🍰</div><h2>كيكة حلب</h2><div class="description">500 د.ع للقطعة — أقل طلب 15 قطعة</div><div class="price">500 د.ع</div><button class="add" onclick="addToCart('كيكة حلب',500)">إضافة للطلب 🛒</button></div>
+
+<div class="card"><div class="icon">🍗</div><h2>صينية الدجاج مع البطاطس</h2><div class="description">كيلو أفخاذ</div><div class="price">10,000 د.ع</div><button class="add" onclick="addToCart('صينية الدجاج مع البطاطس - كيلو أفخاذ',10000)">إضافة للطلب 🛒</button></div>
+
+<div class="card"><div class="icon">🍗</div><h2>صينية الدجاج مع البطاطس</h2><div class="description">كيلو صدر دجاج</div><div class="price">12,000 د.ع</div><button class="add" onclick="addToCart('صينية الدجاج مع البطاطس - كيلو صدر دجاج',12000)">إضافة للطلب 🛒</button></div>
+
+</div>
+
+<div class="note">🍚 مستعدون لتجهيز كافة أنواع التمن مع القوزي باللحم</div>
+
+<div class="cart">
+<h2>🛒 سلة الطلب</h2>
+<div id="cartItems"><p style="text-align:center;color:#888;">السلة فارغة</p></div>
+<div class="total">المجموع: <span id="total">0</span> د.ع</div>
+<button class="whatsapp" onclick="sendOrder()">📱 إرسال الطلب عبر واتساب</button>
+<button class="clear" onclick="clearCart()">🗑️ تفريغ السلة</button>
+</div>
+
+<div class="contact">
+<h2>📞 للطلب والاستفسار</h2>
+<div>أم كرار</div>
+<div class="phone">07759876740</div>
+</div>
+</div>
+
+<footer>تجهيزات الفواطم ❤️</footer>
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+    let existing=cart.find(item=>item.name===name && item.price===price);
+    if(existing) existing.quantity++;
+    else cart.push({name:name,price:price,quantity:1});
+    updateCart();
+}
+
+function increase(index){
+    cart[index].quantity++;
+    updateCart();
+}
+
+function decrease(index){
+    if(cart[index].quantity>1) cart[index].quantity--;
+    else cart.splice(index,1);
+    updateCart();
+}
+
+function removeItem(index){
+    cart.splice(index,1);
+    updateCart();
+}
+
+function clearCart(){
+    cart=[];
+    updateCart();
+}
+
+function updateCart(){
+    const container=document.getElementById("cartItems");
+    const totalElement=document.getElementById("total");
+    container.innerHTML="";
+
+    if(cart.length===0){
+        container.innerHTML='<p style="text-align:center;color:#888;">السلة فارغة</p>';
+        totalElement.innerText="0";
+        return;
+    }
+
+    let total=0;
+
+    cart.forEach((item,index)=>{
+        let itemTotal=item.price*item.quantity;
+        total+=itemTotal;
+
+        container.innerHTML+=`
+        <div class="cart-item">
+            <div class="item-info">
+                <div class="item-name">${item.name}</div>
+                <div class="item-price">${item.price.toLocaleString()} د.ع × ${item.quantity}</div>
+            </div>
+            <div class="quantity">
+                <button onclick="decrease(${index})">−</button>
+                <strong>${item.quantity}</strong>
+                <button onclick="increase(${index})">+</button>
+            </div>
+            <button class="delete" onclick="removeItem(${index})">حذف</button>
+        </div>`;
+    });
+
+    totalElement.innerText=total.toLocaleString();
+}
+
+function sendOrder(){
+    if(cart.length===0){
+        alert("السلة فارغة، أضف طلباً أولاً ❤️");
+        return;
+    }
+
+    let message="🍽️ طلب جديد من تجهيزات الفواطم\n\n";
+    let total=0;
+
+    cart.forEach(item=>{
+        let itemTotal=item.price*item.quantity;
+        total+=itemTotal;
+
+        message+=
+            "🍴 "+item.name+"\n"+
+            "🔢 العدد: "+item.quantity+"\n"+
+            "💰 السعر: "+itemTotal.toLocaleString()+" د.ع\n\n";
+    });
+
+    message+=
+        "💵 المجموع: "+total.toLocaleString()+" د.ع\n\n"+
+        "👤 اسم الزبون: __________\n"+
+        "📞 رقم الهاتف: __________\n"+
+        "📍 العنوان: __________";
+
+    // رقم البائع: 07759876740 بصيغة واتساب الدولية
+    const phone="9647759876740";
+
+    const whatsappURL=
+        "https://wa.me/"+phone+
+        "?text="+encodeURIComponent(message);
+
+    window.location.href=whatsappURL;
+}
+</script>
+
+</body>
+</html>
